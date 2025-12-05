@@ -1,0 +1,657 @@
+/* Global Reset & Font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ECF0F5);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Navbar (pojok kanan atas) */
+.navbar {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    left: 30px;
+    width: calc(100% - 60px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.website-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #004A7C;
+}
+
+.profile-dropdown-container {
+    position: relative;
+}
+
+.profil-icon-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #005A9C;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 4px 12px rgba(0, 90, 156, 0.2);
+}
+
+.profil-icon-btn:hover {
+    background-color: #FFC107;
+    color: #005A9C;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 193, 7, 0.3);
+}
+
+.profil-initial {
+    line-height: 1;
+}
+
+/* Hover Tooltip (yang kecil) */
+.hover-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    width: max-content;
+    min-width: 160px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    text-align: left;
+    border-radius: 8px;
+    padding: 10px 15px;
+    position: absolute;
+    z-index: 101;
+    top: calc(100% + 12px);
+    right: 0;
+    transition: opacity 0.25s ease-in-out, visibility 0.25s ease-in-out, transform 0.25s ease-in-out;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    transform: translateY(5px);
+}
+
+.hover-tooltip::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    right: 20px;
+    border-width: 7px;
+    border-style: solid;
+    border-color: transparent transparent #2c3e50 transparent;
+}
+
+.hover-tooltip .tooltip-header {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.hover-tooltip .tooltip-username {
+    font-size: 13px;
+    color: #bdc3c7;
+}
+
+/* Dropdown Saat Klik */
+.profile-dropdown-content {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    background-color: #fff;
+    min-width: 300px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    z-index: 100;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    overflow: hidden;
+    animation: fadeInDown 0.3s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-dropdown-content.show {
+    display: block;
+}
+
+.dropdown-header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 20px 20px 20px;
+    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 8px;
+}
+
+.dropdown-profile-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #005A9C;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.profil-initial-large {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.dropdown-user-info {
+    font-size: 16px;
+    font-weight: 500;
+    color: #343a40;
+    text-align: center;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+    text-decoration: none;
+    color: #495057;
+    font-size: 15px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f6ff;
+    color: #005A9C;
+}
+
+.dropdown-item .item-icon-char {
+    margin-right: 15px;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+    color: #005A9C;
+}
+
+.dropdown-item:hover .item-icon-char {
+    color: #FFC107;
+}
+
+/* Main Content Area */
+.main-container {
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.header-logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+.header-title {
+    font-size: 2.5rem;
+    color: #004A7C;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.header-subtitle {
+    font-size: 1.5rem;
+    color: #005A9C;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.header-select-service {
+    font-size: 1.1rem;
+    color: #555e68;
+    font-weight: 300;
+}
+
+/* Service Grid & Cards */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.service-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.service-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 90, 156, 0.15);
+}
+
+.service-card-icon-container {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background-color: #E6F0FF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.service-card-icon {
+    font-size: 28px;
+    color: #005A9C;
+}
+
+.service-card-content {
+    flex-grow: 1;
+}
+
+.service-name {
+    font-size: 1.25rem;
+    color: #004A7C;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.service-description {
+    font-size: 0.95rem;
+    color: #6c757d;
+    line-height: 1.6;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        top: 15px;
+        right: 15px;
+        left: 15px;
+        width: calc(100% - 30px);
+    }
+
+    .website-name {
+        font-size: 1.5rem;
+    }
+
+    .profil-icon-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .profile-dropdown-content {
+        min-width: 260px;
+    }
+
+    .main-container {
+        margin-top: 80px;
+        padding: 15px;
+    }
+
+    .header-logo {
+        width: 130px;
+    }
+
+    .header-title {
+        font-size: 2rem;
+    }
+
+    .header-subtitle {
+        font-size: 1.3rem;
+    }
+
+    .header-select-service {
+        font-size: 1rem;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+
+    .service-name {
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        align-items: center;
+    }
+
+    .website-name {
+        font-size: 1.3rem;
+    }
+
+    .header-logo {
+        width: 110px;
+    }
+
+    .main-container {
+        margin-top: 70px;
+    }
+
+    .dropdown-header-content {
+        padding: 15px;
+    }
+
+    .dropdown-profile-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 10px;
+    }
+
+    .profil-initial-large {
+        font-size: 26px;
+    }
+
+    .dropdown-item {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}
+
+/* ------------------------------------ */
+/* STYLES FOR SUB-PAGES (Surat Pengantar/Keterangan) */
+/* ------------------------------------ */
+
+.subpage-navbar {
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    padding: 15px 30px;
+}
+
+.back-btn-nav {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1rem;
+    color: #005A9C;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.back-btn-nav .arrow {
+    font-size: 1.5rem;
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+.back-btn-nav:hover {
+    color: #FFC107;
+}
+
+.back-btn-nav:hover .arrow {
+    transform: translateX(-5px);
+}
+
+.subpage-main-container {
+    margin-top: 85px; /* Disesuaikan agar form tidak terlalu ke bawah */
+}
+
+.subpage-header {
+    text-align: center;
+    margin-bottom: 40px;
+    /* Properti 'animation' dihapus dari sini untuk menghilangkan efek 'timbul' */
+    /* animation: fadeIn 0.8s ease-out; */
+}
+
+.subpage-title {
+    font-size: 2.2rem;
+    color: #004A7C;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.subpage-description {
+    font-size: 1.05rem;
+    color: #555e68;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.option-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.option-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.option-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 90, 156, 0.12);
+}
+
+.option-card-icon-container {
+    width: 55px;
+    height: 55px;
+    border-radius: 10px;
+    background-color: #E6F7FF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 18px;
+    flex-shrink: 0;
+    transition: background-color 0.3s ease;
+}
+
+.option-card:hover .option-card-icon-container {
+    background-color: #FFC107;
+}
+
+.option-card:hover .option-card-icon {
+    color: #005A9C;
+}
+
+.option-card-icon {
+    font-size: 26px;
+    color: #005A9C;
+    transition: color 0.3s ease;
+}
+
+.option-card-content {
+    flex-grow: 1;
+    padding-right: 30px;
+}
+
+.option-name {
+    font-size: 1.15rem;
+    color: #004A7C;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.option-detail {
+    font-size: 0.9rem;
+    color: #6c757d;
+    line-height: 1.5;
+}
+
+.option-card-arrow {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: #005A9C;
+    opacity: 0.5;
+    transition: opacity 0.3s ease, right 0.3s ease;
+}
+
+.option-card:hover .option-card-arrow {
+    opacity: 1;
+    right: 20px;
+    color: #FFC107;
+}
+
+@media (max-width: 768px) {
+    .subpage-navbar .website-name {
+        font-size: 1.3rem;
+    }
+
+    .back-btn-nav {
+        font-size: 0.9rem;
+    }
+
+    .back-btn-nav .arrow {
+        font-size: 1.3rem;
+    }
+
+    .subpage-main-container {
+        margin-top: 80px;
+    }
+
+    .subpage-title {
+        font-size: 1.8rem;
+    }
+
+    .subpage-description {
+        font-size: 0.95rem;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .option-card {
+        padding: 18px 20px;
+    }
+
+    .option-card-content {
+        padding-right: 25px;
+    }
+
+    .option-name {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .subpage-navbar {
+        padding: 12px 20px;
+    }
+
+    .subpage-navbar .website-name {
+        display: none;
+    }
+
+    .back-btn-nav {
+        margin-right: auto;
+    }
+
+    .subpage-main-container {
+        margin-top: 70px;
+    }
+
+    .option-card-icon-container {
+        width: 50px;
+        height: 50px;
+        margin-right: 15px;
+    }
+
+    .option-card-icon {
+        font-size: 24px;
+    }
+}
+
+/* ------------------------------------ */
+/* STYLE UNTUK FOOTER BARU */
+/* ------------------------------------ */
+.page-footer {
+    width: 100%;
+    line-height: 0;
+}
+
+.page-footer img {
+    width: 100%;
+    height: auto;
+    display: block;
+}

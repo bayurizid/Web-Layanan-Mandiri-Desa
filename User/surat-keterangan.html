@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Surat Keterangan - SI-LAMBA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <nav class="navbar subpage-navbar">
+        <a href="user_page.php" class="back-btn-nav">
+            <span class="arrow">&laquo;</span> Kembali ke Menu Utama
+        </a>
+        <div class="website-name">SI-LAMBA</div>
+    </nav>
+
+    <main class="main-container subpage-main-container">
+        <header class="page-header subpage-header">
+            <h1 class="subpage-title">Pilih Jenis Surat Keterangan</h1>
+            <p class="subpage-description">Pilih salah satu jenis surat keterangan yang ingin Anda ajukan.</p>
+        </header>
+
+        <section class="options-grid">
+            <a href="buat_surat.php?jenis=SKTM" class="option-card">
+                <div class="option-card-icon-container">
+                    <ion-icon name="shield-checkmark-outline" class="option-card-icon"></ion-icon>
+                </div>
+                <div class="option-card-content">
+                    <h3 class="option-name">Surat Keterangan Tidak Mampu</h3>
+                    <p class="option-detail">Untuk keperluan pengajuan bantuan atau keringanan biaya.</p>
+                </div>
+                <span class="option-card-arrow"><ion-icon name="chevron-forward-outline"></ion-icon></span>
+            </a>
+
+            <a href="buat_surat.php?jenis=SKD" class="option-card">
+                <div class="option-card-icon-container">
+                    <ion-icon name="home-outline" class="option-card-icon"></ion-icon>
+                </div>
+                <div class="option-card-content">
+                    <h3 class="option-name">Surat Keterangan Domisili</h3>
+                    <p class="option-detail">Menyatakan alamat tinggal atau domisili saat ini.</p>
+                </div>
+                <span class="option-card-arrow"><ion-icon name="chevron-forward-outline"></ion-icon></span>
+            </a>
+
+            <a href="buat_surat.php?jenis=SKBM" class="option-card">
+                <div class="option-card-icon-container">
+                    <ion-icon name="person-circle-outline" class="option-card-icon"></ion-icon>
+                </div>
+                <div class="option-card-content">
+                    <h3 class="option-name">Surat Keterangan Belum Menikah</h3>
+                    <p class="option-detail">Untuk keperluan administrasi yang membutuhkan status perkawinan.</p>
+                </div>
+                <span class="option-card-arrow"><ion-icon name="chevron-forward-outline"></ion-icon></span>
+            </a>
+
+            <a href="buat_surat.php?jenis=SKU" class="option-card">
+                <div class="option-card-icon-container">
+                    <ion-icon name="storefront-outline" class="option-card-icon"></ion-icon>
+                </div>
+                <div class="option-card-content">
+                    <h3 class="option-name">Surat Keterangan Usaha</h3>
+                    <p class="option-detail">Menyatakan kepemilikan atau keberadaan suatu usaha.</p>
+                </div>
+                <span class="option-card-arrow"><ion-icon name="chevron-forward-outline"></ion-icon></span>
+            </a>
+        </section>
+    </main>
+    
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const optionCards = document.querySelectorAll('.option-card');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            optionCards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

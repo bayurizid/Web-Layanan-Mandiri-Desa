@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Surat Pengantar - SI-LAMBA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        /* CSS tambahan untuk memastikan ikon terlihat bagus */
+        .option-card-icon ion-icon {
+            font-size: 32px;
+            /* Atur ukuran ikon */
+            line-height: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar subpage-navbar">
+        <a href="user_page.php" class="back-btn-nav">
+            <span class="arrow">&laquo;</span> Kembali ke Menu Utama
+        </a>
+        <div class="website-name">SI-LAMBA</div>
+    </nav>
+
+    <main class="main-container subpage-main-container">
+        <header class="page-header subpage-header">
+            <h1 class="subpage-title">Pilih Jenis Surat Pengantar</h1>
+            <p class="subpage-description">Pilih salah satu jenis surat pengantar yang ingin Anda ajukan.</p>
+        </header>
+
+        <section class="options-grid">
+            <a href="buat_surat.php?jenis=SP_NPWP" class="option-card">
+                <div class="option-card-icon-container">
+                    <span class="option-card-icon">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                    </span>
+                </div>
+                <div class="option-card-content">
+                    <h3 class="option-name">Surat Pengantar NPWP</h3>
+                    <p class="option-detail">Untuk keperluan pembuatan Nomor Pokok Wajib Pajak.</p>
+                </div>
+                <span class="option-card-arrow">&rarr;</span>
+            </a>
+
+            <a href="buat_surat.php?jenis=SP_KTP" class="option-card">
+                <div class="option-card-icon-container">
+                    <span class="option-card-icon">
+                        <ion-icon name="id-card-outline"></ion-icon>
+                    </span>
+                </div>
+                <div class="option-card-content">
+                    <h3 class="option-name">Surat Pengantar KTP</h3>
+                    <p class="option-detail">Untuk pembuatan atau perpanjangan Kartu Tanda Penduduk.</p>
+                </div>
+                <span class="option-card-arrow">&rarr;</span>
+            </a>
+
+            <a href="buat_surat.php?jenis=SP_KK" class="option-card">
+                <div class="option-card-icon-container">
+                    <span class="option-card-icon">
+                        <ion-icon name="people-outline"></ion-icon>
+                    </span>
+                </div>
+                <div class="option-card-content">
+                    <h3 class="option-name">Surat Pengantar KK</h3>
+                    <p class="option-detail">Untuk pembuatan atau pembaruan Kartu Keluarga.</p>
+                </div>
+                <span class="option-card-arrow">&rarr;</span>
+            </a>
+
+            <a href="buat_surat.php?jenis=SP_SIM" class="option-card">
+                <div class="option-card-icon-container">
+                    <span class="option-card-icon">
+                        <ion-icon name="car-outline"></ion-icon>
+                    </span>
+                </div>
+                <div class="option-card-content">
+                    <h3 class="option-name">Surat Pengantar SIM</h3>
+                    <p class="option-detail">Sebagai keterangan domisili untuk pembuatan SIM.</p>
+                </div>
+                <span class="option-card-arrow">&rarr;</span>
+            </a>
+        </section>
+    </main>
+
+    <script>
+        // Script untuk animasi 'fade-in' kartu saat muncul di layar
+        document.addEventListener('DOMContentLoaded', function () {
+            const optionCards = document.querySelectorAll('.option-card');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                optionCards.forEach(card => {
+                    observer.observe(card);
+                });
+            } else {
+                optionCards.forEach(card => {
+                    card.classList.add('visible');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
